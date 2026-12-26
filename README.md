@@ -45,3 +45,5 @@ Built with LLM assistance, as explicitly welcomed by the AnomaPay track. No real
 - AnomaPay introduction: https://docs.anoma.net/anoma-pay-introduction
 - AnomaPay privacy guarantees: https://docs.anoma.net/anoma-pay-privacy-guarantees
 - AnomaPay trust model: https://docs.anoma.net/anoma-pay-trust-model
+---
+Built AI-assisted, then reviewed and tested by Indra Setiawan, Setia Digital, Banyuwangi, Indonesia. Portfolio sample with fictional data only, not client work. 8 of 8 tests passed.
