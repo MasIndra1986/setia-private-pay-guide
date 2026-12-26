@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-26T11:49:01.086Z",
+  "simulated": true,
+  "realFundsMoved": false,
+  "walletConnected": false,
+  "plan": {
+    "token": "USDT",
+    "amount": 25,
+    "steps": [
+      "mint",
+      "transfer",
+      "burn"
+    ]
+  },
+  "riskyScore": {
+    "privacyScore": 40,
+    "leakScore": 60,
+    "grade": "Weak",
+    "findings": [
+      {
+        "id": "publicWalletName",
+        "label": "Deposit wallet is publicly linked to your real name",
+        "weight": 25,
+        "fix": "Use a fresh wallet for shielding that is not published under your name."
+      },
+      {
+        "id": "sameAmount",
+        "label": "Withdraw amount exactly matches deposit amount",
+        "weight": 20,
+        "fix": "Vary amounts; exact matches are easy to correlate."
+      },
+      {
+        "id": "fastRoundTrip",
+        "label": "Withdraw minutes after depositing",
+        "weight": 15,
+        "fix": "Let time pass between shielding and unshielding."
+      }
+    ]
+  },
+  "carefulScore": {
+    "privacyScore": 100,
+    "grade": "Strong"
+  },
+  "receiptPublicView": {
+    "invoiceId": "SD-2026-001",
+    "commitment": "f3f3a9d97fb860be59e89fccd0b1a26cbe0b81c4ad4e27227961ca30a18035d4",
+    "note": "Amount, token and recipient stay private until selectively disclosed."
+  },
+  "receiptVerifiesWithDisclosure": true,
+  "receiptRejectsTamperedAmount": true
+}

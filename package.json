@@ -1,0 +1,1 @@
+{"description":"Plain-language AnomaPay shielded payment guide and privacy leak checker. Local simulator, no wallet, no real funds.","license":"MIT","name":"setia-private-pay-guide","private":true,"scripts":{"demo":"node demo.js","test":"node --test"},"version":"0.1.0"}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setia Private Pay Guide — AnomaPay, in plain words</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#f5f1e6}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:2rem;line-height:1.15}.gold{color:#e8c15a}
+.card{background:#151b33;border:1px solid #2a3358;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;margin:10px 0}button{background:#e8c15a;color:#111;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}
+.score{font-size:2.4rem;font-weight:800}.small{opacity:.85;font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<p class="gold"><strong>BNB Chain Privacy Hackathon · AnomaPay track</strong></p>
+<h1>Private payments, explained in plain words.</h1>
+<p>On a public chain, anyone who knows your address can see your balance, history and counterparties. AnomaPay shields ERC-20 tokens into a shielded pool on BNB Smart Chain, so transfers inside the pool stay visible only to the people involved. This guide shows what the public sees, what stays private, and where people accidentally leak their own privacy.</p>
+<p class="small"><strong>Demo only:</strong> no wallet connection, no real funds, no chain transaction.</p>
+
+<section class="card"><h2>1. Shield (Mint)</h2><p>Move tokens from your public wallet into the shielded pool.</p><p><strong>Public sees:</strong> the deposit address and that a deposit happened.</p><p><strong>Stays private:</strong> which shielded balance inside the pool is yours.</p></section>
+<section class="card"><h2>2. Private Transfer</h2><p>Send inside the shielded pool to another AnomaPay user.</p><p><strong>Public sees:</strong> the protocol adapter interacting with the transaction service.</p><p><strong>Stays private:</strong> sender, receiver, amount and token.</p></section>
+<section class="card"><h2>3. Unshield (Burn)</h2><p>Withdraw back to a public wallet.</p><p><strong>Public sees:</strong> the withdrawal address.</p><p><strong>Stays private:</strong> where the funds came from inside the pool.</p><p class="small">Warning: withdrawing the exact same amount minutes after depositing can let observers guess the link.</p></section>
+
+<section class="card">
+<h2>Privacy leak checker</h2>
+<p>Tick anything true for your planned payment, then check your score.</p>
+<label><input type="checkbox" data-weight="25" data-fix="Use a fresh wallet for shielding that is not published under your name."> Deposit wallet is publicly linked to my real name</label>
+<label><input type="checkbox" data-weight="20" data-fix="Vary amounts; exact matches are easy to correlate."> Withdraw amount exactly matches deposit amount</label>
+<label><input type="checkbox" data-weight="15" data-fix="Let time pass between shielding and unshielding."> Withdraw minutes after depositing</label>
+<label><input type="checkbox" data-weight="20" data-fix="Use different addresses for the two edges."> Same public address for deposit and withdrawal</label>
+<label><input type="checkbox" data-weight="10" data-fix="Share payment details only with the counterparty."> I posted the payment publicly</label>
+<label><input type="checkbox" data-weight="10" data-fix="Network metadata can link both sides; use your own connection."> Shared device or network with the counterparty</label>
+<button id="check" type="button">Check my privacy score</button>
+<p class="score" id="score"></p>
+<ul id="fixes"></ul>
+</section>
+
+<p class="small">Built with LLM assistance, as explicitly welcomed by the AnomaPay track. Educational simulator; real transfers settle through the Anoma Protocol Adapter.</p>
+</main>
+<script>
+document.getElementById('check').addEventListener('click', function () {
+  var leak = 0, fixes = [];
+  document.querySelectorAll('input[type=checkbox]').forEach(function (box) {
+    if (box.checked) { leak += Number(box.dataset.weight); fixes.push(box.dataset.fix); }
+  });
+  var score = Math.max(0, 100 - leak);
+  var grade = score >= 85 ? 'Strong' : score >= 60 ? 'Caution' : 'Weak';
+  document.getElementById('score').textContent = score + '/100 · ' + grade;
+  document.getElementById('fixes').innerHTML = fixes.map(function (f) { return '<li>' + f + '</li>'; }).join('') || '<li>No common leaks ticked. Keep the edges separate.</li>';
+});
+</script>
+</body>
+</html>
